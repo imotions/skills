@@ -4512,7 +4512,7 @@ var zr = (e, t, n) => {
 			throw Error();
 		} else return this.withoutShape(n);
 		let r = this.timeline.reduceRight((t, n) => !t && n.ts <= e && !n.isEmpty() ? n : t, null);
-		return r ||= this.timeline.reduce((t, n) => !t && n.ts >= e && !n.isEmpty() ? n : t, null), r ? n ? this.withReplacedShape(n, new Gr({}).withTimestamp(e).withPoints(r.points)) : this.withNewShape(new Gr({}).withTimestamp(e).withPoints(r.points)) : this.withNewShape(new Gr({}).withTimestamp(e).withPoints([
+		return r ||= this.timeline.reduce((t, n) => !t && n.ts >= e && !n.isEmpty() ? n : t, null), r ? n && n.ts === e ? this.withReplacedShape(n, new Gr({}).withTimestamp(e).withPoints(r.points)) : this.withNewShape(new Gr({}).withTimestamp(e).withPoints(r.points)) : this.withNewShape(new Gr({}).withTimestamp(e).withPoints([
 			{
 				x: .4,
 				y: .4
@@ -34831,7 +34831,7 @@ to input.params.ContentLength in bytes.
 		throw Error("Invalid JSON in IMOTIONS_TEST_REGIONS env var.");
 	}
 	return rDe;
-}, aDe = "11c69b10-4392-4d33-a94b-8279799b5669", oDe = 6e5, v1 = (e) => `${e}-temp`, y1 = () => `${re.isSea() ? "standalone" : "script"}/2026-12-02-f92df8327`, b1 = async (e, t) => {
+}, aDe = "11c69b10-4392-4d33-a94b-8279799b5669", oDe = 6e5, v1 = (e) => `${e}-temp`, y1 = () => `${re.isSea() ? "standalone" : "script"}/2026-12-03-589ddf153`, b1 = async (e, t) => {
 	let n = O.randomBytes(32).toString("base64url"), r = O.createHash("sha256").update(n).digest("base64url");
 	await g.promises.writeFile(v1(e), JSON.stringify({
 		codeVerifier: n,
